@@ -1,0 +1,6 @@
+asset_tag,description,category,acquisition_date,cost,accumulated_depreciation,net_book_value,market_value,valuer_basis
+FA-001,Freehold Workshop & Offices Unit 4,Property,2015-06-01,720000,70000,650000,580000,Surveyor market estimate
+FA-002,CNC 5-Axis Milling Machine,Plant & Machinery,2018-03-12,110000,35000,75000,45000,Forced liquidation auction
+FA-003,Hydraulic Stamping Press 400 Ton,Plant & Machinery,2016-11-20,65000,20000,45000,22000,Scrap / removal basis
+FA-004,Delivery Vans Mercedes Sprinter x2,Motor Vehicles,2020-09-01,42000,17000,25000,18000,Glass Guide trade
+FA-005,Custom Tooling & Precision Die Sets,Tooling,2019-02-14,50000,15000,35000,5000,Customer-specific tooling write-down

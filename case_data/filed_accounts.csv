@@ -1,0 +1,14 @@
+year,line_item,line_item_category,amount
+2022-12-31,Fixed assets - property,fixed_assets,650000
+2022-12-31,Fixed assets - plant & equipment,fixed_assets,120000
+2022-12-31,Fixed assets - other,fixed_assets,45000
+2022-12-31,Stock / work in progress,current_assets,280000
+2022-12-31,Trade debtors,current_assets,195000
+2022-12-31,Cash at bank,current_assets,67800
+2022-12-31,Other current assets,current_assets,12000
+2022-12-31,Trade creditors,current_liabilities,290000
+2022-12-31,Bank loans / overdraft,current_liabilities,85000
+2022-12-31,HMRC liabilities,current_liabilities,34500
+2022-12-31,Other liabilities,current_liabilities,128000
+2022-12-31,Directors' loan account,non_current,45000
+2022-12-31,Retained earnings,equity,-85000

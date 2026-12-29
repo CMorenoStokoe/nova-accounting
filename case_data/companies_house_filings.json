@@ -1,0 +1,60 @@
+{
+  "company_number": "09124851",
+  "company_name": "APEX PRECISION ENGINEERING LTD",
+  "company_status": "liquidation",
+  "type": "ltd",
+  "date_of_creation": "2014-04-01",
+  "jurisdiction": "england-wales",
+  "registered_office_address": "Unit 4 Riverside Industrial Park, Mill Lane, Birmingham, B11 2AZ",
+  "sic_codes": ["25620 - Machining", "25990 - Manufacture of other fabricated metal products"],
+  "accounts": {
+    "next_due": "2024-09-30",
+    "overdue": true,
+    "last_accounts_made_up_to": "2022-12-31",
+    "last_accounts_type": "total-exemption-small"
+  },
+  "confirmation_statement": {
+    "next_due": "2023-04-15",
+    "overdue": true,
+    "last_made_up_to": "2022-04-01"
+  },
+  "has_insolvency_history": true,
+  "has_charges": true,
+  "officers": [
+    {
+      "name": "HENDERSON, John William",
+      "officer_role": "director",
+      "appointed_on": "2014-04-01",
+      "nationality": "British",
+      "occupation": "Precision Engineer",
+      "is_disqualified": false,
+      "other_appointments_count": 3,
+      "connected_companies": [
+        {
+          "company_name": "HENDERSON ENGINEERING HOLDINGS LTD",
+          "company_number": "11482910",
+          "role": "director",
+          "status": "active",
+          "appointed_on": "2018-07-25"
+        },
+        {
+          "company_name": "APEX PRECISION TOOLS LTD",
+          "company_number": "14820194",
+          "role": "director",
+          "status": "active",
+          "appointed_on": "2023-02-10"
+        }
+      ]
+    },
+    {
+      "name": "ROBERTS, Mark Anthony",
+      "officer_role": "director",
+      "appointed_on": "2018-09-15",
+      "nationality": "British",
+      "occupation": "Technical Director",
+      "is_disqualified": false,
+      "other_appointments_count": 1,
+      "connected_companies": []
+    }
+  ]
+}

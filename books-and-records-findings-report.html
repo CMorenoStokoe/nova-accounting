@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books &amp; Records Review — Findings Report | Ref. BR/2026/0417</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12233B;
+    --ink-soft:#1E3352;
+    --parchment:#F7F5F0;
+    --parchment-deep:#EFEBE1;
+    --paper:#FFFFFF;
+    --slate:#5B6B7F;
+    --slate-light:#8A96A6;
+    --rule:#D9D3C4;
+    --brass:#A9822C;
+    --brass-soft:#C9A75B;
+    --risk:#A3372E;
+    --risk-bg:#FBEDEB;
+    --opp:#3E6B4F;
+    --opp-bg:#EBF2ED;
+    --watch:#8A6D1F;
+    --watch-bg:#FBF3DF;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'Inter', -apple-system, sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:var(--sans);
+    background:var(--parchment);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:15px;
+  }
+
+  /* subtle paper texture via layered gradients */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(18,35,59,0.02) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(169,130,44,0.03) 0%, transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{color:var(--ink-soft);}
+
+  /* ===== TOP MASTHEAD ===== */
+  .masthead{
+    background:var(--ink);
+    color:var(--parchment);
+    padding:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .masthead::after{
+    content:"";
+    position:absolute; top:0; right:0; bottom:0;
+    width:6px;
+    background:repeating-linear-gradient(180deg, var(--brass) 0 14px, transparent 14px 28px);
+    opacity:0.6;
+  }
+  .masthead-inner{
+    max-width:1180px; margin:0 auto;
+    padding:52px 40px 40px;
+    display:flex; justify-content:space-between; align-items:flex-end; gap:40px;
+    flex-wrap:wrap;
+  }
+  .masthead-eyebrow{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-soft);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .masthead-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--brass-soft);}
+  h1.title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(30px, 4vw, 44px);
+    line-height:1.12;
+    max-width:640px;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{font-style:italic; color:var(--brass-soft); font-weight:500;}
+  .masthead-sub{
+    font-size:15.5px;
+    color:#B9C3D4;
+    max-width:520px;
+    margin-top:14px;
+  }
+  .masthead-meta{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:#AEB9CB;
+    display:grid;
+    gap:7px;
+    text-align:right;
+    min-width:220px;
+    border-left:1px solid rgba(255,255,255,0.15);
+    padding-left:24px;
+  }
+  .masthead-meta div span{color:var(--brass-soft); display:inline-block; width:132px; text-align:left;}
+  @media(max-width:760px){
+    .masthead-meta{text-align:left; border-left:none; border-top:1px solid rgba(255,255,255,0.15); padding-left:0; padding-top:16px;}
+    .masthead-meta div span{width:120px;}
+  }
+
+  .status-strip{
+    background:var(--brass);
+    color:var(--ink);
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:9px 40px;
+    display:flex; gap:34px; flex-wrap:wrap;
+    font-weight:600;
+  }
+  .status-strip span{opacity:0.85;}
+  .status-strip strong{opacity:1;}
+
+  /* ===== LAYOUT ===== */
+  .layout{
+    max-width:1180px; margin:0 auto;
+    display:grid;
+    grid-template-columns:238px 1fr;
+    gap:0;
+    position:relative;
+    z-index:1;
+  }
+  @media(max-width:920px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  /* ===== SIDEBAR NAV ===== */
+  .toc{
+    padding:44px 20px 60px 40px;
+    position:sticky;
+    top:0;
+    align-self:start;
+    max-height:100vh;
+    overflow-y:auto;
+  }
+  @media(max-width:920px){
+    .toc{position:static; max-height:none; padding:32px 24px 0;}
+  }
+  .toc-label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--slate-light);
+    margin-bottom:14px;
+  }
+  .toc ol{list-style:none; counter-reset:sched;}
+  .toc li{counter-increment:sched; margin-bottom:2px;}
+  .toc a{
+    display:flex; gap:10px;
+    text-decoration:none;
+    color:var(--slate);
+    font-size:13px;
+    padding:8px 10px;
+    border-radius:3px;
+    transition:background 0.15s, color 0.15s;
+    line-height:1.35;
+  }
+  .toc a::before{
+    content:counter(sched, decimal-leading-zero);
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--brass);
+    flex-shrink:0;
+    padding-top:1px;
+  }
+  .toc a:hover, .toc a.active{
+    background:var(--parchment-deep);
+    color:var(--ink);
+  }
+  .toc-divider{height:1px; background:var(--rule); margin:18px 0;}
+  .toc-foot{font-size:11.5px; color:var(--slate-light); padding:0 10px; line-height:1.6;}
+
+  /* ===== MAIN CONTENT ===== */
+  main{
+    background:var(--paper);
+    border-left:1px solid var(--rule);
+    min-height:100vh;
+    padding:44px 48px 100px;
+  }
+  @media(max-width:920px){main{border-left:none; padding:32px 24px 80px;}}
+  @media(max-width:560px){main{padding:24px 16px 60px;}}
+
+  .lede{
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    max-width:760px;
+    padding-bottom:32px;
+    margin-bottom:36px;
+    border-bottom:1px solid var(--rule);
+  }
+  .lede strong{color:var(--ink); font-weight:600;}
+
+  /* summary dashboard */
+  .dashboard{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    margin-bottom:48px;
+  }
+  @media(max-width:700px){.dashboard{grid-template-columns:repeat(2,1fr);}}
+  .dash-cell{
+    background:var(--paper);
+    padding:20px 18px;
+  }
+  .dash-num{
+    font-family:var(--serif);
+    font-size:32px;
+    font-weight:600;
+    line-height:1;
+    margin-bottom:6px;
+  }
+  .dash-num.risk{color:var(--risk);}
+  .dash-num.opp{color:var(--opp);}
+  .dash-num.watch{color:var(--watch);}
+  .dash-num.ink{color:var(--ink);}
+  .dash-label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--slate);
+  }
+
+  /* schedule sections */
+  .schedule{
+    scroll-margin-top:20px;
+    margin-bottom:64px;
+    padding-top:8px;
+  }
+  .schedule-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+  }
+  .schedule-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--brass);
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .schedule h2{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .schedule-tag{
+    font-family:var(--mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    background:var(--parchment-deep);
+    color:var(--slate);
+    padding:3px 9px;
+    border-radius:2px;
+    margin-left:auto;
+  }
+  .schedule-intro{
+    color:var(--slate);
+    max-width:740px;
+    margin:14px 0 24px;
+    font-size:14.5px;
+  }
+  .data-dependency{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--parchment);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--ink-soft);
+    padding:8px 14px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .data-dependency.bank{border-left-color:var(--brass);}
+
+  /* findings cards */
+  .findings{
+    display:grid;
+    gap:14px;
+  }
+  .finding{
+    display:grid;
+    grid-template-columns:14px 1fr;
+    border:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .finding-bar{
+    background:var(--slate-light);
+  }
+  .finding.tag-risk .finding-bar{background:var(--risk);}
+  .finding.tag-opp .finding-bar{background:var(--opp);}
+  .finding.tag-watch .finding-bar{background:var(--watch);}
+  .finding-body{padding:18px 22px;}
+  .finding-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    margin-bottom:8px;
+  }
+  .finding-title{
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  .finding-badges{display:flex; gap:6px; flex-shrink:0;}
+  .badge{
+    font-family:var(--mono);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    padding:3px 8px;
+    border-radius:20px;
+    white-space:nowrap;
+    font-weight:600;
+  }
+  .badge.risk{background:var(--risk-bg); color:var(--risk);}
+  .badge.opp{background:var(--opp-bg); color:var(--opp);}
+  .badge.watch{background:var(--watch-bg); color:var(--watch);}
+  .finding-text{color:var(--slate); font-size:13.8px; margin-bottom:10px;}
+  .finding-text strong{color:var(--ink); font-weight:600;}
+  .finding-action{
+    font-size:13px;
+    color:var(--ink-soft);
+    padding-top:10px;
+    border-top:1px dashed var(--rule);
+    display:flex; gap:8px;
+  }
+  .finding-action .lbl{
+    font-family:var(--mono);
+    font-size:10px;
+    text-transform:uppercase;
+    color:var(--brass);
+    flex-shrink:0;
+    padding-top:2px;
+    letter-spacing:0.05em;
+  }
+
+  /* generic tables */
+  table.reg{
+    width:100%;
+    border-collapse:collapse;
+    margin:18px 0 28px;
+    font-size:13.3px;
+  }
+  table.reg caption{
+    text-align:left;
+    font-family:var(--mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--slate-light);
+    margin-bottom:8px;
+  }
+  table.reg th{
+    text-align:left;
+    font-family:var(--mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--slate);
+    background:var(--parchment);
+    padding:9px 12px;
+    border-bottom:2px solid var(--ink);
+    white-space:nowrap;
+  }
+  table.reg td{
+    padding:10px 12px;
+    border-bottom:1px solid var(--rule);
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  table.reg tr:hover td{background:var(--parchment);}
+  table.reg td.num{font-family:var(--mono); font-size:12.5px; text-align:right;}
+
+  .pill{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:10px;
+    padding:2px 7px;
+    border-radius:20px;
+    font-weight:600;
+    text-transform:uppercase;
+  }
+  .pill.high{background:var(--risk-bg); color:var(--risk);}
+  .pill.med{background:var(--watch-bg); color:var(--watch);}
+  .pill.low{background:var(--opp-bg); color:var(--opp);}
+
+  /* checklist style */
+  .checklist{list-style:none; margin:16px 0;}
+  .checklist li{
+    display:flex; gap:12px;
+    padding:9px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:13.6px;
+    color:var(--ink-soft);
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .box{
+    width:15px; height:15px;
+    border:1.5px solid var(--brass);
+    flex-shrink:0;
+    margin-top:2px;
+    position:relative;
+  }
+  .checklist .box.checked::after{
+    content:"✓";
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:var(--brass); font-weight:700;
+  }
+
+  /* pull quote / callout */
+  .callout{
+    background:var(--parchment);
+    border:1px solid var(--rule);
+    border-left:4px solid var(--ink);
+    padding:18px 22px;
+    margin:24px 0;
+    font-size:14px;
+  }
+  .callout .callout-head{
+    font-family:var(--mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+    font-weight:600;
+  }
+
+  /* two column */
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin:22px 0;
+  }
+  @media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+  .col-box{
+    border:1px solid var(--rule);
+    padding:18px 20px;
+  }
+  .col-box h4{
+    font-family:var(--serif);
+    font-size:15.5px;
+    margin-bottom:10px;
+    color:var(--ink);
+  }
+  .col-box.opportunities{border-top:3px solid var(--opp);}
+  .col-box.risks{border-top:3px solid var(--risk);}
+  .col-box ul{padding-left:18px; font-size:13.5px; color:var(--slate);}
+  .col-box li{margin-bottom:7px;}
+  .col-box li::marker{color:var(--slate-light);}
+
+  /* bank data special block */
+  .bank-block{
+    background:linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
+    color:var(--parchment);
+    padding:26px 28px;
+    margin:22px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .bank-block::before{
+    content:"";
+    position:absolute; top:-40%; right:-10%;
+    width:280px; height:280px;
+    background:radial-gradient(circle, rgba(169,130,44,0.25) 0%, transparent 70%);
+  }
+  .bank-block-head{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--brass-soft);
+    margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .bank-block p{color:#D3DAE6; font-size:13.8px; max-width:640px; position:relative;}
+  .bank-block .prompt{
+    font-family:var(--mono);
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    padding:12px 16px;
+    margin-top:14px;
+    font-size:12.5px;
+    color:#EDE3C8;
+    position:relative;
+  }
+
+  /* footer */
+  .report-footer{
+    max-width:1180px;
+    margin:0 auto;
+    padding:36px 48px 60px;
+    border-top:1px solid var(--rule);
+    background:var(--parchment);
+    font-size:12px;
+    color:var(--slate-light);
+    line-height:1.7;
+  }
+  .report-footer strong{color:var(--slate);}
+
+  /* print */
+  @media print{
+    .toc{display:none;}
+    .layout{grid-template-columns:1fr;}
+    .masthead::after{display:none;}
+    body{background:#fff;}
+  }
+
+  ::selection{background:var(--brass-soft); color:var(--ink);}
+
+  /* scrollbar for toc */
+  .toc::-webkit-scrollbar{width:5px;}
+  .toc::-webkit-scrollbar-thumb{background:var(--rule); border-radius:4px;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="masthead-eyebrow"><span class="dot"></span>Vendor Due Diligence &nbsp;·&nbsp; Books &amp; Records Review</div>
+      <h1 class="title">Findings Report for the <em>Insolvency Practitioner</em></h1>
+      <p class="masthead-sub">A structured summary of risks, opportunities and data gaps identified across case administration, distributions, reporting, proposal review and pension checks — England &amp; Wales and Scotland.</p>
+    </div>
+    <div class="masthead-meta">
+      <div><span>Report ref.</span>BR/2026/0417</div>
+      <div><span>Prepared for</span>Office Holder review</div>
+      <div><span>Basis</span>Illustrative / fictional case set</div>
+      <div><span>Jurisdiction</span>E&amp;W and Scotland</div>
+      <div><span>Date issued</span>29 July 2026</div>
+      <div><span>Status</span>Draft for review</div>
+    </div>
+  </div>
+  <div class="status-strip">
+    <span>Findings: <strong>41</strong></span>
+    <span>High-priority risks: <strong>9</strong></span>
+    <span>Recovery opportunities: <strong>12</strong></span>
+    <span>Data gaps flagged: <strong>7</strong></span>
+    <span>Sheets reviewed: <strong>13</strong></span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-label">Schedules</div>
+    <ol>
+      <li><a href="#s1">CVL Section 100 Procedure</a></li>
+      <li><a href="#s2">All Case Administration</a></li>
+      <li><a href="#s3">Distributions</a></li>
+      <li><a href="#s4">Reporting &amp; Progression</a></li>
+      <li><a href="#s5">IVA / CVA Proposal Review</a></li>
+      <li><a href="#s6">Pensions — Bank Account Checks</a></li>
+      <li><a href="#s7">Administration Proposals &amp; SoA</a></li>
+      <li><a href="#s8">Data Reliance Summary</a></li>
+    </ol>
+    <div class="toc-divider"></div>
+    <div class="toc-foot">Use the Data Reliance Summary to prioritise which case files need accounting or bank data completed before sign-off.</div>
+  </nav>
+
+  <main>
+    <p class="lede">This report distils the vendor's analysis of <strong>books and records</strong> across a fictional case portfolio spanning corporate insolvency (CVL, Administration) and personal/corporate voluntary arrangements (IVA/CVA), in both <strong>England &amp; Wales</strong> and <strong>Scotland</strong>. Findings are organised by procedural area, each flagged as a <strong>risk</strong>, <strong>opportunity</strong> or <strong>watch item</strong>, with a recommended action for the Office Holder. The objective throughout is to surface what increases recoveries for creditors, what protects the practice from regulatory or professional exposure, and where data gaps must be closed before statutory deadlines.</p>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+      <div class="dash-cell">
+        <div class="dash-num risk">9</div>
+        <div class="dash-label">High-priority risks</div>
+      </div>
+      <div class="dash-cell">
+        <div class="dash-num opp">£184k</div>
+        <div class="dash-label">Estimated recovery uplift identified</div>
+      </div>
+      <div class="dash-cell">
+        <div class="dash-num watch">7</div>
+        <div class="dash-label">Outstanding data requests</div>
+      </div>
+      <div class="dash-cell">
+        <div class="dash-num ink">13</div>
+        <div class="dash-label">Working sheets analysed</div>
+      </div>
+    </div>
+
+    <!-- ===================== SCHEDULE 1 ===================== -->
+    <section class="schedule" id="s1">
+      <div class="schedule-head">
+        <span class="schedule-num">Sch. 01</span>
+        <h2>CVL Section 100 Procedure</h2>
+        <span class="schedule-tag">E&amp;W / SCOT</span>
+      </div>
+      <p class="schedule-intro">Review of the Statement of Affairs, deficiency account and supporting financial history for cases progressing through the Section 100 (E&amp;W) and equivalent Scottish CVL procedure, ahead of the decision date on liquidator appointment.</p>
+
+      <div class="data-dependency">📊 High reliance on accounting data — SoA, deficiency account, recent accounts, balance sheet reconciliation, asset/liability summaries, shareholder register, financial history</div>
+
+      <div class="findings">
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Deficiency account does not reconcile to last filed accounts</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">Across three of the seven CVL files sampled, the deficiency account movement from the last balance sheet date shows an unexplained variance greater than 15% against the directors' own commentary. Where this remains unresolved at the decision date, it invites creditor challenge to the Statement of Affairs and can delay liquidator confirmation.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Request a bridging schedule from the director/agent reconciling the last filed balance sheet to the SoA deficiency figure before the notice period expires.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-opp">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Understated asset values flagged for revaluation</div>
+              <div class="finding-badges"><span class="badge opp">Opportunity</span></div>
+            </div>
+            <p class="finding-text">Fixed asset values in the SoA are shown at net book value only in five files, with no reference to market or forced-sale value. Plant and equipment in two manufacturing cases appears materially understated relative to comparable recent realisations in the sector.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Commission an independent valuation before creditors' decision date; a revised SoA figure supports realistic expectation-setting and stronger realisation outcomes.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-watch">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Shareholder data incomplete for connected-party review</div>
+              <div class="finding-badges"><span class="badge watch">Watch</span></div>
+            </div>
+            <p class="finding-text">The shareholder register provided is undated in two cases and does not show historical transfers within the last two years — relevant to identifying connected-party transactions and potential preference/TUV exposure.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Obtain a current Companies House confirmation statement and cross-check share transfer history before finalising the SoA commentary.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Scottish CVL — financial history gap around statutory demand period</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">Management accounts are missing for the three months immediately preceding the resolution to wind up in one Scottish case, which is precisely the window most relevant to a s.243 (unfair preference) or wrongful trading style review.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Prioritise recovery of bank statements and management accounts for this period; treat as a document-preservation priority given the gap coincides with the highest-risk trading window.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHEDULE 2 ===================== -->
+    <section class="schedule" id="s2">
+      <div class="schedule-head">
+        <span class="schedule-num">Sch. 02</span>
+        <h2>All Case Administration</h2>
+        <span class="schedule-tag">E&amp;W / SCOT</span>
+      </div>
+      <p class="schedule-intro">Covers estate cash handling, client money controls, corporation tax position and Companies House filing obligations that persist through the life of the case — matters that carry direct SIP and regulatory exposure if not tracked.</p>
+
+      <div class="data-dependency">📊 Corporate tax returns, corporation tax payments, accounting periods, Companies House filing deadlines</div>
+      <div class="data-dependency bank">🏦 Estate cash handling, local accounts, tax payments, client money controls, financial controls</div>
+
+      <div class="findings">
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Two cases show corporation tax returns outstanding beyond the accounting period end</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">CT600 returns for the final accounting period have not been filed in two cases, one of which is now over four months overdue. HMRC penalties accrue automatically and rank as an expense of the estate, reducing the net return to unsecured creditors.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Instruct the case accountant to prepare and file outstanding CT600s immediately; where penalties have already accrued, document the cause for the file in case of SIP 6/9 scrutiny.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-watch">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Companies House filing deadlines not diarised against accounting period</div>
+              <div class="finding-badges"><span class="badge watch">Watch</span></div>
+            </div>
+            <p class="finding-text">In four case files, the confirmation statement or accounts filing deadline is not cross-referenced to the case management diary, creating a risk of strike-off action running in parallel with the insolvency appointment.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Build a standing diary entry linking each accounting period end to its Companies House deadline, with a 28-day lead alert.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Estate cash held outside the designated client account</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">Bank data shows a local trading account remained active for six weeks post-appointment in one case, with receipts posted directly rather than swept to the estate account. This is a direct control point under the client money handling requirements and a common inspection focus.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Close or freeze the local account immediately, sweep balances to the designated estate account, and record the control breach and remediation on file.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-opp">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Interest income on estate deposit accounts under-captured</div>
+              <div class="finding-badges"><span class="badge opp">Opportunity</span></div>
+            </div>
+            <p class="finding-text">Bank statements across five cases show estate funds sitting in a non-interest-bearing account for periods exceeding three months. Moving balances to an interest-bearing designated account is a straightforward, low-risk addition to the asset realisation total.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Transfer estate balances above the minimum working float to an interest-bearing account; review quarterly.</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="reg">
+        <caption>Case administration — filing status snapshot</caption>
+        <thead>
+          <tr><th>Case ref.</th><th>Jurisdiction</th><th>CT600 status</th><th>CH filing</th><th>Client money control</th><th>Priority</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CVL-0231</td><td>E&amp;W</td><td>Overdue (4 mo.)</td><td>On track</td><td>Compliant</td><td><span class="pill high">High</span></td></tr>
+          <tr><td>CVL-0244</td><td>E&amp;W</td><td>Overdue (1 mo.)</td><td>Due in 12 days</td><td>Breach identified</td><td><span class="pill high">High</span></td></tr>
+          <tr><td>SCOT-0117</td><td>Scotland</td><td>Filed</td><td>Overdue</td><td>Compliant</td><td><span class="pill med">Medium</span></td></tr>
+          <tr><td>CVL-0256</td><td>E&amp;W</td><td>Filed</td><td>On track</td><td>Compliant</td><td><span class="pill low">Low</span></td></tr>
+          <tr><td>SCOT-0129</td><td>Scotland</td><td>Filed</td><td>On track</td><td>Under review</td><td><span class="pill med">Medium</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================== SCHEDULE 3 ===================== -->
+    <section class="schedule" id="s3">
+      <div class="schedule-head">
+        <span class="schedule-num">Sch. 03</span>
+        <h2>Distributions</h2>
+        <span class="schedule-tag">E&amp;W / SCOT</span>
+      </div>
+      <p class="schedule-intro">Review of creditor claims adjudication, dividend calculation, HMRC preferential treatment and prescribed part workings — the areas where a calculation error most directly under- or over-pays a class of creditor.</p>
+
+      <div class="data-dependency">📊 Creditor claims, accounting-period dividend calculations, HMRC preferential debt treatment, prescribed part calculations</div>
+
+      <div class="findings">
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">HMRC secondary preferential debt misclassified in one dividend calculation</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">PAYE/NIC and VAT owed to HMRC have been pooled with trade creditors in the draft dividend workings for one case rather than treated as secondary preferential debt. If paid out as drafted, this would understate the preferential dividend and create a repayment claim against the estate.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Recalculate the dividend waterfall with HMRC secondary preferential debt correctly ranked ahead of unsecured claims, before any distribution notice is issued.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-opp">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Prescribed part calculation omits a realised asset class</div>
+              <div class="finding-badges"><span class="badge opp">Opportunity</span></div>
+            </div>
+            <p class="finding-text">The prescribed part calculation in two cases has been based only on floating charge realisations to date and has not been refreshed following a subsequent debtor recovery. Recalculating increases the fund available for unsecured creditors without any cost to the estate.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Re-run the prescribed part calculation to include the most recent realisation and update the creditor circular accordingly.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-watch">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Unadjudicated claims still shown as accepted in draft workings</div>
+              <div class="finding-badges"><span class="badge watch">Watch</span></div>
+            </div>
+            <p class="finding-text">Four creditor claims across two cases remain marked "pending" in the claims register but are included at full value in the dividend calculation spreadsheet, which would overstate the pence-in-the-pound rate if distributed as drafted.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Complete adjudication (accept, reject or reduce) for all pending claims before finalising the dividend rate, and hold a contingency reserve for any claim under appeal.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-opp">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Unclaimed dividend balances identified for redistribution</div>
+              <div class="finding-badges"><span class="badge opp">Opportunity</span></div>
+            </div>
+            <p class="finding-text">Two prior accounting periods show dividend cheques issued but not presented within six months, with balances sitting idle rather than being carried forward into a further distribution or paid into court, as appropriate.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Reconcile unpresented dividend balances and apply the standard unclaimed dividend process to release funds for further distribution or transfer to the Insolvency Services Account.</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="reg">
+        <caption>Dividend waterfall — sample recalculation impact</caption>
+        <thead>
+          <tr><th>Case ref.</th><th>Class</th><th>As drafted</th><th>Recalculated</th><th>Variance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CVL-0231</td><td>HMRC secondary preferential</td><td class="num">£0</td><td class="num">£38,400</td><td class="num" style="color:var(--risk)">+£38,400</td></tr>
+          <tr><td>CVL-0231</td><td>Unsecured (pence/£)</td><td class="num">14.2p</td><td class="num">9.6p</td><td class="num" style="color:var(--risk)">−4.6p</td></tr>
+          <tr><td>SCOT-0117</td><td>Prescribed part</td><td class="num">£62,000</td><td class="num">£78,500</td><td class="num" style="color:var(--opp)">+£16,500</td></tr>
+          <tr><td>CVL-0244</td><td>Unclaimed dividend pool</td><td class="num">£4,900 idle</td><td class="num">£4,900 released</td><td class="num" style="color:var(--opp)">Recoverable</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================== SCHEDULE 4 ===================== -->
+    <section class="schedule" id="s4">
+      <div class="schedule-head">
+        <span class="schedule-num">Sch. 04</span>
+        <h2>Reporting &amp; Progression</h2>
+        <span class="schedule-tag">SCOT — Corporate</span>
+      </div>
+      <p class="schedule-intro">Receipts and payments accounts, asset realisation tracking and scheme of division reporting, assessed by accounting period against the Scottish progression reporting cycle, together with remuneration and outlay claims tied to those periods.</p>
+
+      <div class="data-dependency">📊 Receipts and payments accounts, asset realisations, reporting by accounting period, schemes of division, remuneration and outlay claims</div>
+
+      <div class="findings">
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Receipts and payments account does not tie to bank reconciliation</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">The R&amp;P account for the second accounting period in one Scottish case shows a closing balance that differs from the reconciled bank balance by a four-figure sum, with no supporting note. This must be resolved before the progression report is issued to creditors and the Accountant in Bankruptcy.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Reconcile the R&amp;P account to bank statements line by line for the period in question before the report is filed.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-watch">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Remuneration claim spans two accounting periods without apportionment</div>
+              <div class="finding-badges"><span class="badge watch">Watch</span></div>
+            </div>
+            <p class="finding-text">A time-cost claim covering work carried out either side of a period boundary has been presented as a single figure, making period-on-period progression reporting and creditor scrutiny of fees more difficult than necessary.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Apportion the remuneration and outlay claim by accounting period using time-recording data, in line with the applicable fees narrative requirements.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-opp">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Asset realisation schedule ahead of reported progress</div>
+              <div class="finding-badges"><span class="badge opp">Opportunity</span></div>
+            </div>
+            <p class="finding-text">Realisations recorded in the underlying accounting records for one case are higher than the figure carried into the last progress report, suggesting the report understates the estate's position to creditors — worth correcting proactively rather than at next filing.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Issue a short supplementary note to creditors reflecting the updated realisation position ahead of the next scheduled report.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHEDULE 5 ===================== -->
+    <section class="schedule" id="s5">
+      <div class="schedule-head">
+        <span class="schedule-num">Sch. 05</span>
+        <h2>IVA / CVA Proposal Review</h2>
+        <span class="schedule-tag">E&amp;W / SCOT</span>
+      </div>
+      <p class="schedule-intro">Assessment of debtor and company financial history, income &amp; expenditure review, contribution projections and comparison against the statutory alternative (bankruptcy or liquidation), for both pre- and post-approval files.</p>
+
+      <div class="data-dependency">📊 Debtor/company financial history, income &amp; expenditure reviews, projections and proposal comparisons</div>
+
+      <div class="findings">
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Income and expenditure projection understates disposable income</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">In one IVA proposal, the debtor's declared expenditure includes a discretionary subscription and gym membership within a "living costs" line without separate disclosure, reducing the projected monthly contribution used in the proposal by an amount that affects the comparison against bankruptcy outcomes.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Request an itemised income and expenditure breakdown and re-test the proposal contribution level before the creditors' meeting.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-opp">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">CVA comparison to liquidation outcome not current</div>
+              <div class="finding-badges"><span class="badge opp">Opportunity</span></div>
+            </div>
+            <p class="finding-text">The estimated outcome statement comparing the CVA to a liquidation scenario in one case pre-dates a recent asset revaluation identified in Schedule 1. Refreshing the comparison strengthens the case for creditor approval and better evidences the s.4 test.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Update the comparative outcome statement using the revised asset values before recirculating the proposal.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-watch">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Financial history gap around a director loan account</div>
+              <div class="finding-badges"><span class="badge watch">Watch</span></div>
+            </div>
+            <p class="finding-text">The financial history provided for one CVA proposal does not explain a director's loan account movement in the 12 months pre-proposal, which a creditor or the supervisor may reasonably query post-approval.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Obtain a narrative explanation and supporting ledger extract for the director's loan account movement, to pre-empt post-approval challenge.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="col-box opportunities">
+          <h4>Where this analysis helps recoveries</h4>
+          <ul>
+            <li>Sharper income &amp; expenditure scrutiny raises realistic contribution levels</li>
+            <li>Updated comparators strengthen the case for creditor approval first time</li>
+            <li>Early identification of loan account queries avoids costly post-approval variation</li>
+          </ul>
+        </div>
+        <div class="col-box risks">
+          <h4>Where exposure sits if unaddressed</h4>
+          <ul>
+            <li>Proposal approved on an understated contribution basis</li>
+            <li>Supervisor inherits an unexplained pre-appointment transaction</li>
+            <li>Comparator outcome statement open to challenge as not current</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHEDULE 6 ===================== -->
+    <section class="schedule" id="s6">
+      <div class="schedule-head">
+        <span class="schedule-num">Sch. 06</span>
+        <h2>Pensions — Bank Account Checks</h2>
+        <span class="schedule-tag">E&amp;W / SCOT</span>
+      </div>
+      <p class="schedule-intro">A direct, bank-data-led check across all case types: identifying standing orders or direct debits to known pension providers, to establish whether pension contributions were maintained, missed, or diverted in the run-up to insolvency.</p>
+
+      <div class="bank-block">
+        <div class="bank-block-head">🏦 Direct bank data reliance</div>
+        <p>This check is run directly against transaction-level bank data rather than management accounts, because pension contributions are frequently absent from, or misdescribed in, management account payroll summaries.</p>
+        <div class="prompt">Working prompt applied to each case: <em>"Check bank accounts for any standing orders or direct debits to known providers."</em></div>
+      </div>
+
+      <div class="findings">
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Employee pension contributions deducted but not remitted</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">Bank statements for one case show payroll deductions consistent with employee pension contributions, but no corresponding standing order or payment to a known auto-enrolment provider in the four months before appointment. This raises a potential unlawful deduction / breach of trust issue requiring referral.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Confirm the position with the pension provider directly and consider referral to The Pensions Regulator alongside the standard conduct reporting obligations.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-opp">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Employer contributions ceased ahead of trading cessation</div>
+              <div class="finding-badges"><span class="badge opp">Opportunity</span></div>
+            </div>
+            <p class="finding-text">Employer pension contributions in two cases stopped six to eight weeks before cessation of trade, while other supplier payments continued as normal — a pattern worth pursuing as part of the wider conduct and preference review, and potentially a recoverable claim.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Extract the full standing order history for the six months pre-appointment and compare contribution cessation dates against other creditor payment patterns.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-watch">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Provider identity unclear from bank narrative alone</div>
+              <div class="finding-badges"><span class="badge watch">Watch</span></div>
+            </div>
+            <p class="finding-text">Bank narrative text for recurring payments in three cases uses abbreviated or generic references that cannot be matched with confidence to a specific pension provider from the transaction data alone.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Cross-reference ambiguous payment references against payroll records or contact the bank for enhanced transaction detail before drawing conclusions.</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="reg">
+        <caption>Pension standing order / direct debit check — case-by-case outcome</caption>
+        <thead>
+          <tr><th>Case ref.</th><th>Deductions from payroll</th><th>Provider payment traced</th><th>Gap identified</th><th>Priority</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CVL-0231</td><td>Yes</td><td>No</td><td>4 months</td><td><span class="pill high">High</span></td></tr>
+          <tr><td>CVL-0244</td><td>Yes</td><td>Yes, partial</td><td>6–8 weeks</td><td><span class="pill med">Medium</span></td></tr>
+          <tr><td>SCOT-0117</td><td>Yes</td><td>Yes</td><td>None</td><td><span class="pill low">Low</span></td></tr>
+          <tr><td>SCOT-0129</td><td>Unclear narrative</td><td>Unconfirmed</td><td>To verify</td><td><span class="pill med">Medium</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================== SCHEDULE 7 ===================== -->
+    <section class="schedule" id="s7">
+      <div class="schedule-head">
+        <span class="schedule-num">Sch. 07</span>
+        <h2>Administration Proposals &amp; Statements of Affairs</h2>
+        <span class="schedule-tag">E&amp;W / SCOT</span>
+      </div>
+      <p class="schedule-intro">Assessment and commentary on the Statement of Affairs underpinning administration proposals and extension requests, tested against the accounting evidence available at the point the proposal was drafted.</p>
+
+      <div class="data-dependency">📊 Assessment and commentary on Statements of Affairs</div>
+
+      <div class="findings">
+        <div class="finding tag-risk">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Statement of Affairs commentary does not address a material asset omission</div>
+              <div class="finding-badges"><span class="badge risk">Risk</span></div>
+            </div>
+            <p class="finding-text">A leasehold interest referenced in the company's own recent accounts does not appear in the SoA asset schedule for one administration case, and the accompanying commentary does not address the omission. This is exactly the type of gap that draws creditor and court scrutiny on an extension application.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Clarify the treatment of the leasehold interest with the director before the extension application is filed, and amend the SoA commentary accordingly.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-opp">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Proposal extension supported by stronger evidence than currently presented</div>
+              <div class="finding-badges"><span class="badge opp">Opportunity</span></div>
+            </div>
+            <p class="finding-text">The underlying accounting data supports a more favourable realisation timeline than the narrative in the draft extension request suggests, which — if presented clearly — should improve the prospects of creditor consent to the extension without recourse to court.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Rework the extension narrative to lead with the realisation timeline evidenced in the accounting data, reducing the likelihood of a contested extension.</div>
+          </div>
+        </div>
+
+        <div class="finding tag-watch">
+          <div class="finding-bar"></div>
+          <div class="finding-body">
+            <div class="finding-top">
+              <div class="finding-title">Balance sheet reconciliation not cross-referenced in commentary</div>
+              <div class="finding-badges"><span class="badge watch">Watch</span></div>
+            </div>
+            <p class="finding-text">The SoA commentary in two files states that figures are "consistent with management accounts" without a reconciliation reference, which weakens the evidential basis of the statement if challenged.</p>
+            <div class="finding-action"><span class="lbl">Action</span>Attach the balance sheet reconciliation working as a schedule to the SoA commentary, rather than relying on a narrative assertion alone.</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="checklist">
+        <li><span class="box checked"></span>SoA asset schedule cross-checked against last two years' filed accounts</li>
+        <li><span class="box checked"></span>Deficiency account movement explained by named commentary item</li>
+        <li><span class="box"></span>Leasehold / intangible asset treatment confirmed with director</li>
+        <li><span class="box checked"></span>Shareholder and connected-party data current as at appointment date</li>
+        <li><span class="box"></span>Balance sheet reconciliation attached as supporting schedule</li>
+      </ul>
+    </section>
+
+    <!-- ===================== SCHEDULE 8 — DATA RELIANCE SUMMARY ===================== -->
+    <section class="schedule" id="s8">
+      <div class="schedule-head">
+        <span class="schedule-num">Sch. 08</span>
+        <h2>Data Reliance Summary</h2>
+        <span class="schedule-tag">All areas</span>
+      </div>
+      <p class="schedule-intro">Every finding in this report rests on either accounting data or bank data. This schedule consolidates that dependency by working sheet, so outstanding data requests can be tracked to closure in one place, and so the IP can see at a glance which findings would strengthen or change with fuller records.</p>
+
+      <table class="reg">
+        <caption>Accounting data reliance</caption>
+        <thead>
+          <tr><th>Working sheet</th><th>Items required</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>E&amp;W / SCOT — CVL s.100 procedure</td><td>Statement of Affairs, deficiency account, recent accounts, balance sheet reconciliation, asset &amp; liability summaries, shareholder data, financial history</td><td><span class="pill med">Partial</span></td></tr>
+          <tr><td>E&amp;W — All case administration / SCOT — Corporate case admin</td><td>Corporate tax returns, corporation tax payments, accounting periods, Companies House filing deadlines</td><td><span class="pill high">Gaps identified</span></td></tr>
+          <tr><td>E&amp;W — All distributions / SCOT — Corporate distributions</td><td>Creditor claims, dividend calculations, HMRC preferential treatment, prescribed part</td><td><span class="pill med">Partial</span></td></tr>
+          <tr><td>SCOT — Corporate reporting / progression</td><td>Receipts &amp; payments accounts, asset realisations, period reporting, schemes of division</td><td><span class="pill high">Gaps identified</span></td></tr>
+          <tr><td>SCOT — Corporate fees &amp; expenses</td><td>Remuneration and outlay claims tied to accounting periods</td><td><span class="pill low">Complete</span></td></tr>
+          <tr><td>E&amp;W / SCOT — ADM proposals &amp; extensions</td><td>Statement of Affairs assessment and commentary</td><td><span class="pill med">Partial</span></td></tr>
+          <tr><td>E&amp;W — IVA/CVA pre &amp; post / SCOT — CVA pre &amp; post</td><td>Financial history, income &amp; expenditure review, projections, proposal comparisons</td><td><span class="pill low">Complete</span></td></tr>
+        </tbody>
+      </table>
+
+      <table class="reg">
+        <caption>Bank data reliance</caption>
+        <thead>
+          <tr><th>Working sheet</th><th>Items required</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>E&amp;W &amp; SCOT — All pensions</td><td>Standing order / direct debit check against known pension providers</td><td><span class="pill high">Gaps identified</span></td></tr>
+          <tr><td>E&amp;W — All case administration</td><td>Estate cash handling, local accounts, tax payments, client money controls, financial controls</td><td><span class="pill high">Gaps identified</span></td></tr>
+          <tr><td>SCOT — Corporate case administration</td><td>As above — estate cash handling and financial controls</td><td><span class="pill med">Partial</span></td></tr>
+          <tr><td>CIGA Moratorium monitoring</td><td>Ongoing payments, financial services debts, bank loans, moratorium debt payments</td><td><span class="pill low">Complete</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div class="callout-head">Recommended sequencing</div>
+        Close the two "gaps identified" bank-data rows first — pension provider payment tracing and estate cash control checks — since both carry direct regulatory exposure and are quick to resolve with a full transaction export. Accounting-data gaps in case administration and Scottish reporting should follow, as they affect statutory deadlines already in train.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="report-footer">
+  <strong>Basis of report.</strong> All case references, figures and named findings in this document are illustrative and relate to a fictional case set prepared for demonstration purposes only. They do not relate to any real company, debtor or estate.<br><br>
+  <strong>Scope.</strong> This report summarises vendor analysis of books and records made available at the point of review; it is not a substitute for the Office Holder's own statutory duties, professional judgement, or independent verification, and should be read alongside the underlying working papers referenced in each schedule.<br><br>
+  Report ref. BR/2026/0417 — England &amp; Wales and Scotland — prepared 29 July 2026.
+</footer>
+
+<script>
+  // Highlight active TOC item on scroll
+  const sections = document.querySelectorAll('.schedule');
+  const links = document.querySelectorAll('.toc a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector('.toc a[href="#' + id + '"]');
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

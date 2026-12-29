@@ -1,0 +1,4 @@
+name,share_class,number_of_shares,shareholding_pct,relationship
+John Henderson,Ordinary A,600,60,Director and controlling shareholder
+Sarah Henderson,Ordinary B,250,25,Spouse of director (s.435 connected)
+Henderson Engineering Holdings Ltd,Ordinary C,150,15,Common director (s.435 connected)

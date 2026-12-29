@@ -1,0 +1,8 @@
+transaction_date,counterparty,description,amount,consideration_received,direction,connected_party
+2023-05-18,John Henderson,Consulting settlement,50000,32500,out,Y
+2023-04-12,Henderson Engineering Holdings Ltd,Management charge,28000,10000,out,Y
+2023-03-25,Barclays BBL Account,Loan drawdown,50000,50000,in,N
+2023-03-28,John Henderson,Loan repayment,40000,0,out,Y
+2023-01-20,NEST Pension Scheme,Pension Dec 2022,2875,2875,out,N
+2023-02-22,NEST Pension Scheme,Pension Jan 2023,2875,2875,out,N
+2023-05-02,HMRC PAYE,Late PAYE,14200,14200,out,N

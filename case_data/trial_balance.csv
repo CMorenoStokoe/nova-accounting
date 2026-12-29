@@ -1,0 +1,12 @@
+nominal_code,account_name,category,debit,credit,net
+0010,Freehold Property,Fixed Assets,650000,0,650000
+0020,Plant and Machinery,Fixed Assets,120000,0,120000
+1000,Stock and WIP,Current Assets,280000,0,280000
+1100,Trade Debtors,Current Assets,195000,0,195000
+1200,Bank Current Account,Current Assets,18500,0,18500
+2000,Trade Creditors,Current Liabilities,0,335000,-335000
+2100,Bank Overdraft & Loans,Current Liabilities,0,95000,-95000
+2200,PAYE and NIC Payable,Current Liabilities,0,34500,-34500
+2210,VAT Liability,Current Liabilities,0,50000,-50000
+3000,Directors Loan Account,Non-Current Assets,50000,0,50000
+4000,Retained Earnings Deficit,Equity,0,799000,-799000

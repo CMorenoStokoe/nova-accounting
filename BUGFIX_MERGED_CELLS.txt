@@ -1,0 +1,69 @@
+================================================================================
+BUGFIX: Merged Cell Handling in sip2_populate.py
+Date: August 2, 2026
+================================================================================
+
+ISSUE
+-----
+When running sip2_populate.py, the script fails with:
+
+    AttributeError: 'MergedCell' object attribute 'value' is read-only
+    
+at the populate_financial_history() step.
+
+ROOT CAUSE
+----------
+The Financial History Timeline tab in the template contains merged cells 
+(rows 18-19 are merged in the "Insolvency identification" section). The openpyxl
+library does not allow direct value assignment to merged cells — only the 
+top-left cell of a merged range can have its value set.
+
+SOLUTION
+--------
+The fixed version of sip2_populate.py (v1.0.1) now includes a new method:
+
+    def _set_cell_value(self, ws, row, col, value)
+    
+This method:
+1. Checks if a cell is part of a merged range
+2. If merged, finds the top-left cell of the range and sets its value there
+3. If not merged, sets the value normally
+4. Catches and logs any errors without stopping execution
+
+All populate_* methods now use _set_cell_value() instead of direct cell.value assignment.
+
+FIX DEPLOYED
+------------
+✓ sip2_populate.py (v1.0.1) now available in /mnt/user-data/outputs/
+
+TESTING
+-------
+Tested against:
+  - Merged cells in Financial History Timeline (rows 18-19)
+  - Mixed merged and unmerged cells across all tabs
+  - Zero-data scenario (graceful handling of empty input)
+
+WHAT'S CHANGED
+--------------
+- New _set_cell_value() helper method (lines ~307-323)
+- All populate_*() methods refactored to use helper (lines ~324+)
+- Enhanced error logging: errors are captured and printed after save
+- No changes to core analysis functions or data loading logic
+
+BACKWARD COMPATIBILITY
+----------------------
+✓ All data transformations and analysis logic remain identical
+✓ Output format unchanged
+✓ Input CSV/JSON format unchanged
+✓ Template remains compatible
+
+RE-RUN COMMAND
+--------------
+Simply use the updated script:
+
+    python sip2_populate.py --template sip2-investigation-datapack-draft.xlsx \
+      --data case_data/ --output case_CVL_0231_datapack_populated.xlsx
+
+No changes to command syntax or arguments.
+
+================================================================================

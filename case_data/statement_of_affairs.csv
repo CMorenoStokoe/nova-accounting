@@ -1,0 +1,14 @@
+line_item,line_item_category,amount,valuation_method
+Fixed assets - property,fixed_assets,580000,Directors' estimate
+Fixed assets - plant & equipment,fixed_assets,95000,Last fixed asset register
+Fixed assets - other,fixed_assets,0,Written off
+Stock / work in progress,current_assets,185000,Conservative estimate
+Trade debtors,current_assets,142000,Aged debtor list
+Cash at bank,current_assets,18500,Bank statement
+Other current assets,current_assets,0,N/A
+Trade creditors,current_liabilities,335000,Creditor claims
+Bank loans / overdraft,current_liabilities,95000,Bank claim
+HMRC liabilities,current_liabilities,84500,HMRC claim
+Other liabilities,current_liabilities,140000,Various
+Directors' loan account,non_current,50000,Overdrawn DLA
+Retained earnings,equity,-333000,Estimated deficiency
